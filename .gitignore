@@ -1,0 +1,6 @@
+task-manager.tar
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/

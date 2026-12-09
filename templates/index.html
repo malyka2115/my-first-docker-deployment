@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My Task Manager</h1>
+            <p>Organise your day, one task at a time.</p>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h2>{{ tasks|length }}</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ tasks|selectattr('completed')|list|length }}</h2>
+                <p>Completed</p>
+            </div>
+        </section>
+
+        <section class="task-section">
+            <h2>My Tasks</h2>
+
+            <form action="/add" method="POST" class="task-form">
+                <input
+                    type="text"
+                    name="task"
+                    placeholder="What do you need to do?"
+                    required
+                >
+                <button type="submit">Add Task +</button>
+            </form>
+
+            <div class="task-list">
+                {% for task in tasks %}
+                    <div class="task-item">
+                        <span class="{{ 'completed' if task.completed else '' }}">
+                            {{ task.name }}
+                        </span>
+
+                        <div class="actions">
+                            <a href="/complete/{{ loop.index0 }}">
+                                {{ 'Undo' if task.completed else 'Complete' }}
+                            </a>
+
+                            <a href="/delete/{{ loop.index0 }}" class="delete">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="empty">No tasks yet. Add your first task!</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
